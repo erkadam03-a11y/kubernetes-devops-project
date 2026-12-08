@@ -1,0 +1,14 @@
+# Kubernetes Secrets - never upload actual credentials
+secret.yaml
+development-secret.yaml
+
+# Environment files
+.env
+.env.*
+
+# Private keys
+*.pem
+*.key
+
+# Temporary files
+*.log
