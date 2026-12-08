@@ -1,0 +1,33 @@
+
+name: Kubernetes YAML Validation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate Kubernetes Manifests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Kubernetes YAML files
+        run: |
+          docker run --rm \
+            -v "$PWD:/work" \
+            -w /work \
+            ghcr.io/yannh/kubeconform:latest \
+            -strict -summary \
+            deployment.yaml \
+            service.yaml \
+            configmap.yaml \
+            development-configmap.yaml \
+            development-deployment.yaml \
+            development-service.yaml
